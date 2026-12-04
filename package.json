@@ -1,0 +1,13 @@
+{
+  "name": "tesela-studio",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Editor gratuito de mapas 2D por capas",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

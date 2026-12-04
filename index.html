@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor gratuito de mapas 2D por capas para crear escenarios con hojas de imágenes, categorías propias y exportación a PNG o Tiled.">
+  <meta name="theme-color" content="#0d1320">
+  <title>TESELA Studio — editor de mapas 2D gratuito</title>
+  <link rel="canonical" href="https://rawproyect.xyz/tesela-studio/">
+  <link rel="alternate" hreflang="es" href="https://rawproyect.xyz/tesela-studio/">
+  <link rel="alternate" hreflang="en" href="https://rawproyect.xyz/tesela-studio/">
+  <link rel="alternate" hreflang="x-default" href="https://rawproyect.xyz/tesela-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="TESELA Studio — editor de mapas 2D gratuito">
+  <meta property="og:description" content="Editor gratuito de mapas 2D por capas para crear escenarios con hojas de imágenes, categorías propias y exportación a PNG o Tiled.">
+  <meta property="og:url" content="https://rawproyect.xyz/tesela-studio/">
+  <meta property="og:image" content="https://rawproyect.xyz/tesela-studio/assets/tesela-studio-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TESELA Studio — editor de mapas 2D gratuito">
+  <meta name="twitter:description" content="Editor gratuito de mapas 2D por capas para crear escenarios con hojas de imágenes, categorías propias y exportación a PNG o Tiled.">
+  <meta name="twitter:image" content="https://rawproyect.xyz/tesela-studio/assets/tesela-studio-og.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <section id="welcome" class="welcome-screen" aria-label="TESELA">
+    <div class="welcome-card"><img src="assets/tesela-logo.svg" alt=""><h1>TESELA Studio</h1><p data-i18n="Editor de escenarios 2D">Editor de escenarios 2D</p>
+      <div class="welcome-actions"><button id="welcomeNew" data-i18n="Nuevo escenario">Nuevo escenario</button><button id="welcomeOpen" data-i18n="Abrir mapa">Abrir mapa</button><button id="welcomeExample" data-i18n="Lienzo de prueba">Lienzo de prueba</button><button id="welcomePacks" data-i18n="Ejemplos / Examples">Ejemplos / Examples</button></div><div id="recentFiles" class="recent-files"></div>
+    </div>
+  </section>
+  <header class="topbar">
+    <a class="back-link" href="https://rawproyect.xyz" aria-label="Volver a RawProyect" data-i18n="← RawProyect">← RawProyect</a>
+    <img src="assets/tesela-logo.svg" alt=""><strong>TESELA Studio</strong><span data-i18n="Editor de escenarios 2D">Editor de escenarios 2D</span>
+    <div class="actions"><button id="examplesBtn" data-i18n="Ejemplos / Examples">Ejemplos / Examples</button><button id="newBtn" data-i18n="Nuevo">Nuevo</button><button id="openBtn" data-i18n="Abrir">Abrir</button><button id="saveBtn" data-i18n="Guardar">Guardar</button><button id="saveAsBtn" data-i18n="Guardar como">Guardar como</button><button id="undoBtn" title="Ctrl+Z" data-i18n="Deshacer">↶ Deshacer</button><button id="redoBtn" title="Ctrl+Y" data-i18n="Rehacer">↷ Rehacer</button></div>
+    <div class="view-actions"><label><span data-i18n="Zoom">Zoom</span> <select id="zoom"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label><input id="gridToggle" type="checkbox" checked> <span data-i18n="Rejilla">Rejilla</span></label><label><input id="guidesToggle" type="checkbox"> <span data-i18n="Guías">Guías</span></label><button id="seamBtn" data-i18n="Ver junta">Ver junta</button><button id="previewBtn" data-i18n="Probar desplazamiento">Probar desplazamiento</button><button id="validateBtn" data-i18n="Validar">Validar</button><label class="language-label"><span>ES / EN</span><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option></select></label></div>
+  </header>
+  <main class="workspace">
+    <aside class="left panel">
+      <div class="panel-title"><span data-i18n="HOJAS">HOJAS</span><button id="addSheetBtn" data-i18n="＋ Abrir hoja">＋ Abrir hoja</button></div>
+      <div id="sheetTabs" class="tabs"></div><div class="sheet-view"><canvas id="sheetCanvas" width="320" height="220"></canvas><div id="cropHelp" data-i18n="Abre una hoja y arrastra para recortar una pieza.">Abre una hoja y arrastra para recortar una pieza.</div></div>
+      <div class="panel-title"><span data-i18n="PIEZAS">PIEZAS</span><select id="tagFilter" aria-label="Filtrar por categoría"><option value="" data-i18n="Todas las categorías">Todas las categorías</option></select></div><div id="piecesList" class="pieces"></div>
+      <details class="tag-tools" open><summary data-i18n="Categorías propias">Categorías propias</summary><div class="tag-entry"><input id="newTag" type="text" placeholder="Nueva categoría…" data-i18n-placeholder="Nueva categoría…"><button id="addTag" data-i18n="＋ Crear y asignar">＋ Crear y asignar</button></div><div id="tagEditor" class="tag-editor"></div></details>
+    </aside>
+    <section class="center"><nav id="tools" class="toolrow">
+      <button data-tool="pincel" class="selected" data-i18n="Pincel">Pincel <kbd>B</kbd></button><button data-tool="seleccionar" data-i18n="Seleccionar">Seleccionar <kbd>V</kbd></button><button data-tool="goma" data-i18n="Goma">Goma <kbd>E</kbd></button><button data-tool="banda" data-i18n="Banda">Banda <kbd>F</kbd></button><button data-tool="esparcir" data-i18n="Esparcir">Esparcir <kbd>G</kbd></button><button data-tool="rect" data-i18n="Rect">Rect <kbd>R</kbd></button><button data-tool="degradado" data-i18n="Degradado">Degradado <kbd>D</kbd></button><button data-tool="texto" data-i18n="Texto">Texto <kbd>T</kbd></button><button data-tool="halo" data-i18n="Halo">Halo <kbd>H</kbd></button><button data-tool="cuentagotas" data-i18n="Cuentagotas">Cuentagotas <kbd>I</kbd></button>
+    </nav><div class="map-wrap"><canvas id="mapCanvas" width="640" height="360"></canvas></div><div class="bottom-tabs"><button data-tab="props" data-i18n="Props dinámicos">Props dinámicos</button><button data-tab="json" data-i18n="JSON del mapa">JSON del mapa</button></div><section id="bottomPanel" class="bottom-panel"></section><footer id="status" data-i18n="Listo.">Listo.</footer></section>
+    <aside class="right panel"><div class="panel-title"><span data-i18n="Capas">Capas</span><button id="newRecipeBtn" data-i18n="Nuevo mapa">Nuevo mapa</button></div><div id="freeLayerTools"></div><div id="freeExports"><strong data-i18n="Exportar">Exportar</strong></div><div id="layers"></div><div class="panel-title" data-i18n="PROPIEDADES">PROPIEDADES</div><div id="properties"><p data-i18n="Selecciona una capa, una pieza o un elemento.">Selecciona una capa, una pieza o un elemento.</p></div></aside>
+  </main>
+  <input id="recipeFile" type="file" accept=".json,application/json" hidden><input id="sheetFile" type="file" accept="image/png,image/webp,image/jpeg" multiple hidden>
+  <div id="examplesDialog" class="tesela-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="examplesTitle"><section class="preview-window examples-window"><header><strong id="examplesTitle" data-i18n="Ejemplos / Examples">Ejemplos / Examples</strong><button id="closeExamples" data-i18n="Cerrar">Cerrar</button></header><div class="example-list"><button data-pack="tiny-town" data-i18n="Pueblo / Town">Pueblo / Town</button><button data-pack="tiny-dungeon" data-i18n="Mazmorra / Dungeon">Mazmorra / Dungeon</button><button data-pack="pixel-platformer" data-i18n="Plataformas / Platformer">Plataformas / Platformer</button></div><p class="kenney-credit" data-i18n="Los ejemplos usan «Tiny Town», «Tiny Dungeon» y «Pixel Platformer» de Kenney (www.kenney.nl), licencia CC0.">Los ejemplos usan «Tiny Town», «Tiny Dungeon» y «Pixel Platformer» de Kenney (www.kenney.nl), licencia CC0.</p></section></div>
+  <script src="js/00_i18n.js"></script><script src="js/01_core.js"></script><script src="js/02_editor.js"></script><script src="js/03_panels.js"></script><script src="js/04_t16c.js"></script><script src="js/05_libre.js"></script><script src="js/06_catalog.js"></script><script src="js/07_examples.js"></script><script src="js/99_inicio.js"></script>
+  <footer class="site-footer" data-i18n="TESELA Studio · una herramienta gratuita de RawProyect">TESELA Studio · una herramienta gratuita de RawProyect</footer>
+</body>
+</html>
+

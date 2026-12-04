@@ -1,0 +1,7 @@
+node_modules/
+js/
+web/
+priv/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
